@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>FloraDesk</title>
+  </head>
+  <body>
+    <header class="floraHeader">
+      <a href="#" class="logo">FloraDesk</a>
+      <nav class="navBar">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#meteo">Météo</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section id="dashboard" aria-labelledby="dashboard-title">
+        <dl aria-live="polite">
+          <div class="kpi">
+            <dt>Références en stock :</dt>
+            <dd id="kpi-references"></dd>
+          </div >
+          <div class="kpi">
+            <dt>Unités en stock :</dt>
+            <dd id="kpi-units"></dd>
+          </div>
+          <div class="kpi">
+            <dt>Valeur totale de l'inventaire :</dt>
+            <dd id="kpi-value"></dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

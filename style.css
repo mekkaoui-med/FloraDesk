@@ -1,0 +1,61 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.floraHeader{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:16px 24px  ;
+    background: #a0ed84;
+}
+.logo{
+    color: black;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 1.4rem ;
+}
+.navBar ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    
+}
+.navBar a {
+    color: #060605;
+    text-decoration: none;
+
+}
+.navBar a:hover{
+    color: rgb(73, 90, 237);
+}
+.kpi{
+    display: flex;
+    gap: 10px;
+}
+#dashboard{
+    margin-top: 15px;
+}
+dl{
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+    gap: 15px;
+}
+dt{
+    color: red;
+    font-size: large;
+    letter-spacing: 1px;
+}
+dt{
+    font-size: large;
+}
+@media (max-width: 375px) {
+  .floraHeader {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
