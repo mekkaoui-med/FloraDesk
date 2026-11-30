@@ -7,6 +7,22 @@
     <title>FloraDesk</title>
   </head>
   <body>
+    <section id="dashboard" aria-labelledby="dashboard-title">
+        <dl aria-live="polite">
+          <div class="kpi">
+            <dt>Références en stock :</dt>
+            <dd id="kpi-references">115</dd>
+          </div >
+          <div class="kpi">
+            <dt>Unités en stock :</dt>
+            <dd id="kpi-units">5000</dd>
+          </div>
+          <div class="kpi">
+            <dt>Valeur totale de l'inventaire :</dt>
+            <dd id="kpi-value">1200 DH</dd>
+          </div>
+        </dl>
+      </section>
     <header class="floraHeader">
       <a href="#" class="logo">FloraDesk</a>
       <nav class="navBar">
@@ -19,22 +35,7 @@
       </nav>
     </header>
     <main>
-      <section id="dashboard" aria-labelledby="dashboard-title">
-        <dl aria-live="polite">
-          <div class="kpi">
-            <dt>Références en stock :</dt>
-            <dd id="kpi-references"></dd>
-          </div >
-          <div class="kpi">
-            <dt>Unités en stock :</dt>
-            <dd id="kpi-units"></dd>
-          </div>
-          <div class="kpi">
-            <dt>Valeur totale de l'inventaire :</dt>
-            <dd id="kpi-value"></dd>
-          </div>
-        </dl>
-      </section>
+      
     </main>
     <script type="module" src="app.js"></script>
   </body>

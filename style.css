@@ -37,7 +37,9 @@
     gap: 10px;
 }
 #dashboard{
-    margin-top: 15px;
+    background-color: #b1ed9b;
+    padding: 5px;
+    border: 10px black;
 }
 dl{
     display: flex;
@@ -46,12 +48,13 @@ dl{
     gap: 15px;
 }
 dt{
-    color: red;
-    font-size: large;
+    color: rgb(66, 74, 72);
+    font-size:medium;
     letter-spacing: 1px;
 }
-dt{
+dd{
     font-size: large;
+    color: rgb(0, 0, 0);
 }
 @media (max-width: 375px) {
   .floraHeader {
