@@ -7,19 +7,7 @@
     <title>FloraDesk</title>
   </head>
   <body>
-    <header class="floraHeader">
-      <a href="#" class="logo">FloraDesk</a>
-      <nav class="navBar">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#service">Service</a></li>
-          <li><a href="#meteo">Météo</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-      <section id="dashboard" aria-labelledby="dashboard-title">
+    <section id="dashboard" aria-labelledby="dashboard-title">
         <dl aria-live="polite">
           <div class="kpi">
             <dt>Références en stock :</dt>
@@ -35,6 +23,21 @@
           </div>
         </dl>
       </section>
+    <header class="floraHeader">
+      <a href="#" class="logo">FloraDesk</a>
+      <nav class="navBar">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#meteo">Météo</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section id="plants-cards" class="cards-grid">
+      </section>
+      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
     </main>
     <script type="module" src="app.js"></script>
   </body>
