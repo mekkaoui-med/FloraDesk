@@ -100,6 +100,7 @@ dd {
   }
 }
 .card {
+    background-color: #a0ed84;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -248,4 +249,32 @@ dd {
 .error-message{
     color:red;
     margin-top: 5px;
+}
+#btnSection{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-evenly;
+    margin-top: 5px;
+    padding: 5px;
+}
+.btns{
+    background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+}
+.btns:hover{
+    transform: translateY(-2px);
+    border:2px solid #111310;
+}
+#inputModifer{
+    width: 100%;
+  padding: 0.6rem;
+  background-color: #abf195;
+  border: 1px solid #196626;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.colors{
+    color: rgb(212, 11, 11);
 }
