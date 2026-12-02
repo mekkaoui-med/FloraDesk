@@ -1,11 +1,14 @@
 import data from "./plants.json" with { type: "json" };
+import { validateInput } from "./validation.js";
 const plants = data.plants;
 const plantsCards = document.getElementById("plants-cards");
 
 getKpiS(plants);
 
 function getKpiS(list) {
-  const reference = list.filter((p) => p.quantity > 0).length;
+     console.log("KPI function called");
+    console.log("Received data:", list);
+  const reference = list.length;
 
   const units = list.reduce((acc, i) => {
     return acc + i.quantity;
@@ -15,7 +18,7 @@ function getKpiS(list) {
   }, 0);
   document.getElementById("kpi-references").textContent = reference;
   document.getElementById("kpi-units").textContent =
-    units.toLocaleString("fr-FR");
+    units;
   document.getElementById("kpi-value").textContent =
     value.toLocaleString("fr-FR", {
       minimumFractionDigits: 2,
@@ -83,5 +86,77 @@ function displayPlants(plants) {
     plantsCards.appendChild(plantCarrd)
   });
 }
+
+const ajoutButtn = document.getElementById("ajoutBtn");
+ajoutButtn.addEventListener("click",function(e){
+    e.preventDefault()
+    plantForm.classList.toggle("hidden")
+});
+
+const plantForm = document.getElementById("plant-form");
+
+const AnnulerBrn = document.getElementById("AnnulerBrn");
+AnnulerBrn.addEventListener("click",()=>{
+    plantForm.classList.add("hidden")
+})
+
+const plantName = document.getElementById("name");
+const plantPrice = document.getElementById("price");
+const plantQuantite = document.getElementById("quantity");
+const nomscientifique = document.getElementById("scientificName");
+const plantcategory = document.getElementById("category");
+const plantexposition = document.getElementById("exposition");
+const plantImage = document.getElementById("image");
+const plantWatring = document.getElementById("Arrosage");
+
+
+
+plantForm.addEventListener("input",(e)=>{
+    if(e.target.matches("input")){
+        validateInput(e.target)
+    }
+});
+
+
+plantForm.addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const inputs = plantForm.querySelectorAll("input")
+    let isValid = true;
+    inputs.forEach(input =>{
+        if(!validateInput(input)){
+            isValid = false;
+        }
+    });
+    if(!isValid){
+        plantForm.querySelectorAll('[aria-invalid="true"]')?.focus();
+        return;
+    }
+    const newPlant = {
+        id : plants.length > 0
+        ? Math.max(...plants.map(plant => plant.id)) + 1
+        :1,
+        name: plantName.value.trim(),
+        price:Number(plantPrice.value),
+        quantity:Number(plantQuantite.value),
+        scientificName : nomscientifique.value.trim(),
+        category : plantcategory.value,
+        exposition : plantexposition.value,
+        image: plantImage.value.trim(),
+        watering : plantWatring.value, 
+
+    };
+    console.log( "her her her her",nomscientifique.value)
+    plants.unshift(newPlant)
+    console.log("the array add",plants)
+    displayPlants(plants)
+
+    // plantForm.reset();
+    getKpiS(plants)
+    
+})
+
+
+
 displayPlants(plants)
+
 
