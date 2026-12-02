@@ -34,6 +34,16 @@
   display: flex;
   gap: 10px;
 }
+.ajoutButton{
+    background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+}
+.ajoutButton:hover{
+    transform: translateY(-2px);
+    border:2px solid #111310;
+}
 #dashboard {
   background-color: #b1ed9b;
   padding: 5px;
@@ -164,4 +174,78 @@ dd {
     padding-top: 0.5rem ;
     font-size: 1.25rem;
     color: #173603;
+}
+
+
+
+
+.plant-grid-form{
+    background-color: #abf195;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1rem;
+}
+.hidden{
+    display: none;
+}
+@media (min-width:640px){
+    .plant-grid-form{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+.field{
+    display: grid;
+    font-weight: 0.5rem;
+}
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.6rem;
+  background-color: #abf195;
+  border: 1px solid #196626;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: 3px solid #399456;
+  outline-offset: 1px;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.form-actions button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #1e5e32;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: #abf195;
+  color: #1d1f1d;
+}
+
+.form-actions button[type="submit"] {
+  background: #1e5e32;
+  color: #fff;
+}
+#span{
+    color: red;
+}
+.error-message{
+    color:red;
+    margin-top: 5px;
 }

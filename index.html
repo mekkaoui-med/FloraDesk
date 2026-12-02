@@ -8,35 +8,112 @@
   </head>
   <body>
     <section id="dashboard" aria-labelledby="dashboard-title">
-        <dl aria-live="polite">
-          <div class="kpi">
-            <dt>Références en stock :</dt>
-            <dd id="kpi-references"></dd>
-          </div >
-          <div class="kpi">
-            <dt>Unités en stock :</dt>
-            <dd id="kpi-units"></dd>
-          </div>
-          <div class="kpi">
-            <dt>Valeur totale de l'inventaire :</dt>
-            <dd id="kpi-value"></dd>
-          </div>
-        </dl>
-      </section>
+      <dl aria-live="polite">
+        <div class="kpi">
+          <dt>Références en stock :</dt>
+          <dd id="kpi-references"></dd>
+        </div>
+        <div class="kpi">
+          <dt>Unités en stock :</dt>
+          <dd id="kpi-units"></dd>
+        </div>
+        <div class="kpi">
+          <dt>Valeur totale de l'inventaire :</dt>
+          <dd id="kpi-value"></dd>
+        </div>
+        <div>
+          <button class="ajoutButton" id="ajoutBtn">Ajouter Une plant</button>
+        </div>
+      </dl>
+    </section>
     <header class="floraHeader">
       <a href="#" class="logo">FloraDesk</a>
       <nav class="navBar">
         <ul>
-          <li><a href="#home">Home</a></li>
+          <li><a href="#plants-cards">Service</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#service">Service</a></li>
           <li><a href="#meteo">Météo</a></li>
         </ul>
       </nav>
     </header>
     <main>
-      <section id="plants-cards" class="cards-grid">
-      </section>
+      <form id="plant-form" class="plant-grid-form hidden">
+        <!-- <h2>ajouter un plants</h2> -->
+        <div class="field">
+          <label for="name">Nom <span id="span">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            aria-describedby="name-error"
+            required
+          />
+          <small class="error-message" id="name-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="scientificName"> Nom Scientific</label>
+          <input type="text" id="scientificName" name="scientificName" />
+          <small class="error-message" id="scientificName-error"></small>
+        </div>
+        <div class="field">
+          <label for="category">Catégorie</label>
+          <select name="category" id="category">
+            <option value="">Choisir</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exposition">exposition</label>
+          <select name="exposition" id="exposition">
+            <option value="">Choisir</option>
+            <option value="Plein soleil">Plein soleil</option>
+            <option value="Mi-ombre">Mi-ombre</option>
+            <option value="Ombre">Ombre</option>
+            <option value="Lumière indirecte">Lumière indirecte</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="Arrosage">Arrosage</label>
+          <select name="Arrosage" id="Arrosage">
+            <option value="">Choisir</option>
+            <option value="Faible">Faible</option>
+            <option value="Modéré">Modéré</option>
+            <option value="Fréquent">Fréquent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quantity">Quantité <span id="span">*</span></label>
+          <input type="number" name="quantity" id="quantity" required />
+          <small class="error-message" id="quantity-error"></small>
+        </div>
+        <div class="field">
+          <label for="price">Prix (DH) <span id="span">*</span></label>
+          <input
+            type="number"
+            id="price"
+            name="price"
+            aria-describedby="price-error"
+            required
+          />
+          <small class="error-message" id="price-error"></small>
+        </div>
+        <div class="field">
+          <label for="image">Image (URL)</label>
+          <input type="url" id="image" name="image" />
+            <small class="error-message" id="image-error"></small>
+
+        </div>
+        <div class="form-actions">
+          <button type="reset" id="AnnulerBrn">Annuler</button>
+          <button type="sumbit">Ajouter</button>
+        </div>
+      </form>
+      <section id="plants-cards" class="cards-grid"></section>
       <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
     </main>
     <script type="module" src="app.js"></script>
