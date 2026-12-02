@@ -22,7 +22,7 @@
           <dd id="kpi-value"></dd>
         </div>
         <div>
-          <button class="ajoutButton" id="ajoutBtn">Ajouter Une plant</button>
+          <!-- <button class="ajoutButton" id="ajoutBtn">Ajouter Une plant</button> -->
         </div>
       </dl>
     </section>
@@ -35,6 +35,13 @@
           <li><a href="#meteo">Météo</a></li>
         </ul>
       </nav>
+      <section id="btnSection">
+        <p id="output"></p>
+        <input type="text" id="inputModifer" class="hidden" placeholder="Entre plant ID">
+          <button id="modifierBtn" class="btns">Modifier</button>
+          <button id="muprimeBtn" class="btns">Suprime</button>
+          <button class="ajoutButton" id="ajoutBtn">Ajouter Une plant</button>
+      </section>
     </header>
     <main>
       <form id="plant-form" class="plant-grid-form hidden">
@@ -110,7 +117,7 @@
         </div>
         <div class="form-actions">
           <button type="reset" id="AnnulerBrn">Annuler</button>
-          <button type="sumbit">Ajouter</button>
+          <button type="sumbit" id="ajoutToModifier">Ajouter</button>
         </div>
       </form>
       <section id="plants-cards" class="cards-grid"></section>

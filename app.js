@@ -74,14 +74,14 @@ function displayPlants(plants) {
     price.textContent = `Price : ${plant.price} DH`;
 
     plantCarrd.append(
-      img,
-      name,
-      scientificName,
-      category,
-      exposition,
-      watering,
-      quantity,
-      price,
+        name,
+        scientificName,
+        category,
+        img,
+        exposition,
+        watering,
+        quantity,
+        price,
     );
     plantsCards.appendChild(plantCarrd)
   });
@@ -95,9 +95,15 @@ ajoutButtn.addEventListener("click",function(e){
 
 const plantForm = document.getElementById("plant-form");
 
+let annuleBtnClicket = false;
 const AnnulerBrn = document.getElementById("AnnulerBrn");
 AnnulerBrn.addEventListener("click",()=>{
     plantForm.classList.add("hidden")
+    annuleBtnClicket = true;
+    if(annuleBtnClicket){
+        inputModifer.classList.add("hidden")
+        modifieBtn.classList.remove("hidden")
+    }
 })
 
 const plantName = document.getElementById("name");
@@ -120,7 +126,8 @@ plantForm.addEventListener("input",(e)=>{
 
 plantForm.addEventListener("submit",(e)=>{
     e.preventDefault();
-    const inputs = plantForm.querySelectorAll("input")
+    if(ajoutToModifier.textContent === "Ajouter"){
+        const inputs = plantForm.querySelectorAll("input")
     let isValid = true;
     inputs.forEach(input =>{
         if(!validateInput(input)){
@@ -145,15 +152,49 @@ plantForm.addEventListener("submit",(e)=>{
         watering : plantWatring.value, 
 
     };
-    console.log( "her her her her",nomscientifique.value)
     plants.unshift(newPlant)
     console.log("the array add",plants)
     displayPlants(plants)
 
     // plantForm.reset();
     getKpiS(plants)
+    }
+    if(ajoutToModifier.textContent === "Modifier" ){
+        let index = plants.findIndex(plant => plant.name === plantName.value)
+        plants[index].name = plantName.value
+        // console.log("work here")
+        plants[index].price = plantPrice.value
+        plants[index].quantity = plantQuantite.value
+        displayPlants(plants)
+    }
+    
     
 })
+
+const modifieBtn = document.getElementById("modifierBtn")
+const supprimeBtn = document.getElementById("suprimeBtn")
+const inputModifer = document.getElementById("inputModifer")
+const ajoutToModifier = document.getElementById("ajoutToModifier")
+const output = document.getElementById("output")
+
+inputModifer.addEventListener('input',(e)=>{
+    let index = plants.findIndex(plant => plant.id === inputModifer.value)
+    plantName.value = plants[index].name
+    plantName.classList.add("colors")
+    plantPrice.value = plants[index].price
+    plantQuantite.value = plants[index].quantity
+
+})
+modifieBtn.addEventListener('click',function(){
+    plantForm.classList.remove("hidden");
+    modifieBtn.classList.add("hidden")
+    inputModifer.classList.remove("hidden")
+    // console.log("hena khedam")
+    ajoutToModifier.textContent = "Modifier"
+
+})
+
+
 
 
 
