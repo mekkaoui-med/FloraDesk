@@ -6,8 +6,8 @@ const plantsCards = document.getElementById("plants-cards");
 getKpiS(plants);
 
 function getKpiS(list) {
-     console.log("KPI function called");
-    console.log("Received data:", list);
+  console.log("KPI function called");
+  console.log("Received data:", list);
   const reference = list.length;
 
   const units = list.reduce((acc, i) => {
@@ -17,8 +17,7 @@ function getKpiS(list) {
     return acc + i.price * i.quantity;
   }, 0);
   document.getElementById("kpi-references").textContent = reference;
-  document.getElementById("kpi-units").textContent =
-    units;
+  document.getElementById("kpi-units").textContent = units;
   document.getElementById("kpi-value").textContent =
     value.toLocaleString("fr-FR", {
       minimumFractionDigits: 2,
@@ -35,76 +34,76 @@ function displayPlants(plants) {
     const img = document.createElement("img");
     img.src = plant.image;
     img.alt = plant.name;
-    img.loading = "lazy"
+    img.loading = "lazy";
     img.className = "card-img";
 
     const name = document.createElement("h2");
-    name.className = "card-title"
+    name.className = "card-title";
     name.textContent = plant.name;
 
     const scientificName = document.createElement("p");
-    scientificName.className = "scientific-name"
+    scientificName.className = "scientific-name";
     scientificName.textContent = plant.scientificName;
 
     const category = document.createElement("p");
-    category.className = "card-category"
+    category.className = "card-category";
     category.textContent = plant.category;
 
     const exposition = document.createElement("p");
-    exposition.className = "card-info"
+    exposition.className = "card-info";
     exposition.textContent = `Exposition : ${plant.exposition}`;
 
     const watering = document.createElement("p");
-    exposition.classList.add("card-info")
+    exposition.classList.add("card-info");
     watering.textContent = `Watring: ${plant.watering}`;
 
     const quantity = document.createElement("p");
     quantity.className = "stock-card";
-    if(plant.quantity === 0){
-        quantity.classList.add("stock-vide");
-        quantity.textContent = `le stock est vide !! ${plant.quantity}`;
-    }else if(plant.quantity <= 5){
-        quantity.classList.add("stock-faible")
-        quantity.textContent = `le stock est faible : ${plant.quantity}`
-    }else {
-        quantity.textContent = `${plant.quantity} en stock`
+    if (plant.quantity === 0) {
+      quantity.classList.add("stock-vide");
+      quantity.textContent = `le stock est vide !! ${plant.quantity}`;
+    } else if (plant.quantity <= 5) {
+      quantity.classList.add("stock-faible");
+      quantity.textContent = `le stock est faible : ${plant.quantity}`;
+    } else {
+      quantity.textContent = `${plant.quantity} en stock`;
     }
     const price = document.createElement("p");
-    price.className = "card-price"
+    price.className = "card-price";
     price.textContent = `Price : ${plant.price} DH`;
 
     plantCarrd.append(
-        name,
-        scientificName,
-        category,
-        img,
-        exposition,
-        watering,
-        quantity,
-        price,
+      name,
+      scientificName,
+      category,
+      img,
+      exposition,
+      watering,
+      quantity,
+      price,
     );
-    plantsCards.appendChild(plantCarrd)
+    plantsCards.appendChild(plantCarrd);
   });
 }
 
 const ajoutButtn = document.getElementById("ajoutBtn");
-ajoutButtn.addEventListener("click",function(e){
-    e.preventDefault()
-    plantForm.classList.toggle("hidden")
+ajoutButtn.addEventListener("click", function (e) {
+  e.preventDefault();
+  plantForm.classList.toggle("hidden");
 });
 
 const plantForm = document.getElementById("plant-form");
 
 let annuleBtnClicket = false;
 const AnnulerBrn = document.getElementById("AnnulerBrn");
-AnnulerBrn.addEventListener("click",()=>{
-    plantForm.classList.add("hidden")
-    annuleBtnClicket = true;
-    if(annuleBtnClicket){
-        inputModifer.classList.add("hidden")
-        modifieBtn.classList.remove("hidden")
-    }
-})
+AnnulerBrn.addEventListener("click", () => {
+  plantForm.classList.add("hidden");
+  annuleBtnClicket = true;
+  if (annuleBtnClicket) {
+    inputModifer.classList.add("hidden");
+    modifieBtn.classList.remove("hidden");
+  }
+});
 
 const plantName = document.getElementById("name");
 const plantPrice = document.getElementById("price");
@@ -115,89 +114,106 @@ const plantexposition = document.getElementById("exposition");
 const plantImage = document.getElementById("image");
 const plantWatring = document.getElementById("Arrosage");
 
-
-
-plantForm.addEventListener("input",(e)=>{
-    if(e.target.matches("input")){
-        validateInput(e.target)
-    }
+plantForm.addEventListener("input", (e) => {
+  if (e.target.matches("input")) {
+    validateInput(e.target);
+  }
 });
 
-
-plantForm.addEventListener("submit",(e)=>{
-    e.preventDefault();
-    if(ajoutToModifier.textContent === "Ajouter"){
-        const inputs = plantForm.querySelectorAll("input")
+plantForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (ajoutToModifier.textContent === "Ajouter") {
+    const inputs = plantForm.querySelectorAll("input");
     let isValid = true;
-    inputs.forEach(input =>{
-        if(!validateInput(input)){
-            isValid = false;
-        }
+    inputs.forEach((input) => {
+      if (!validateInput(input)) {
+        isValid = false;
+      }
     });
-    if(!isValid){
-        plantForm.querySelectorAll('[aria-invalid="true"]')?.focus();
-        return;
+    if (!isValid) {
+      plantForm.querySelectorAll('[aria-invalid="true"]')?.focus();
+      return;
     }
     const newPlant = {
-        id : plants.length > 0
-        ? Math.max(...plants.map(plant => plant.id)) + 1
-        :1,
-        name: plantName.value.trim(),
-        price:Number(plantPrice.value),
-        quantity:Number(plantQuantite.value),
-        scientificName : nomscientifique.value.trim(),
-        category : plantcategory.value,
-        exposition : plantexposition.value,
-        image: plantImage.value.trim(),
-        watering : plantWatring.value, 
-
+      id:
+        plants.length > 0
+          ? Math.max(...plants.map((plant) => plant.id)) + 1
+          : 1,
+      name: plantName.value.trim(),
+      price: Number(plantPrice.value),
+      quantity: Number(plantQuantite.value),
+      scientificName: nomscientifique.value.trim(),
+      category: plantcategory.value,
+      exposition: plantexposition.value,
+      image: plantImage.value.trim(),
+      watering: plantWatring.value,
     };
-    plants.unshift(newPlant)
-    console.log("the array add",plants)
-    displayPlants(plants)
+    plants.unshift(newPlant);
+    console.log("the array add", plants);
+    displayPlants(plants);
 
     // plantForm.reset();
-    getKpiS(plants)
-    }
-    if(ajoutToModifier.textContent === "Modifier" ){
-        let index = plants.findIndex(plant => plant.name === plantName.value)
-        plants[index].name = plantName.value
-        // console.log("work here")
-        plants[index].price = plantPrice.value
-        plants[index].quantity = plantQuantite.value
-        displayPlants(plants)
-    }
-    
-    
-})
+    getKpiS(plants);
+  }
 
-const modifieBtn = document.getElementById("modifierBtn")
-const supprimeBtn = document.getElementById("suprimeBtn")
-const inputModifer = document.getElementById("inputModifer")
-const ajoutToModifier = document.getElementById("ajoutToModifier")
-const output = document.getElementById("output")
+  if (ajoutToModifier.textContent === "Modifier") {
+    let index = plants.findIndex((plant) => plant.name === plantName.value);
+    plants[index].name = plantName.value;
+    console.log("work here");
+    plants[index].price = plantPrice.value;
+    plants[index].quantity = plantQuantite.value;
+    displayPlants(plants);
+  }
+});
 
-inputModifer.addEventListener('input',(e)=>{
-    let index = plants.findIndex(plant => plant.id === inputModifer.value)
-    plantName.value = plants[index].name
-    plantName.classList.add("colors")
-    plantPrice.value = plants[index].price
-    plantQuantite.value = plants[index].quantity
+const modifieBtn = document.getElementById("modifierBtn");
+const supprimeBtn = document.getElementById("suprimeBtn");
+const inputModifer = document.getElementById("inputModifer");
+const inputSupprimer = document.getElementById("inputSupprimer");
+const ajoutToModifier = document.getElementById("ajoutToModifier");
+const deletConvermation = document.getElementById("delet-convermation");
+const cancelDelet = document.getElementById("cancel-delet");
+const confirmDelet = document.getElementById("confirm-delet")
 
-})
-modifieBtn.addEventListener('click',function(){
-    plantForm.classList.remove("hidden");
-    modifieBtn.classList.add("hidden")
-    inputModifer.classList.remove("hidden")
-    // console.log("hena khedam")
-    ajoutToModifier.textContent = "Modifier"
+inputModifer.addEventListener("input", (e) => {
+  let index = plants.findIndex((plant) => plant.id === inputModifer.value);
+  plantName.value = plants[index].name;
+  plantName.classList.add("colors");
+  plantPrice.value = plants[index].price;
+  plantQuantite.value = plants[index].quantity;
+});
+modifieBtn.addEventListener("click", function () {
+  plantForm.classList.remove("hidden");
+  modifieBtn.classList.add("hidden");
+  inputModifer.classList.remove("hidden");
+  // console.log("hena khedam")
+  ajoutToModifier.textContent = "Modifier";
+});
+supprimeBtn.addEventListener("click", function () {
+  inputSupprimer.classList.remove("hidden");
+});
+inputSupprimer.addEventListener("input", (e) => {
+  deletConvermation.classList.remove("hidden");
+  // inputSupprimer.classList.add("hidden") to fix ???
+});
+cancelDelet.addEventListener("click", function () {
+  deletConvermation.classList.add("hidden");
+  inputSupprimer.value = "";
+  inputSupprimer.classList.add("hidden");
+});
 
-})
+confirmDelet.addEventListener("click", function () {
+  let index = plants.findIndex((plant) => plant.id == inputSupprimer.value);
+  console.log("the index is ",index)
+  console.log(plants[index].name)
+  if (index != -1) {
+    plants.splice(index, 1);
+    displayPlants(plants);
+  }
 
+  deletConvermation.classList.add("hidden");
+  inputSupprimer.classList.add("hidden")
+  getKpiS(plants);
+});
 
-
-
-
-displayPlants(plants)
-
-
+displayPlants(plants);
