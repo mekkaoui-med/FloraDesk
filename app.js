@@ -6,8 +6,8 @@ const plantsCards = document.getElementById("plants-cards");
 getKpiS(plants);
 
 function getKpiS(list) {
-//   console.log("KPI function called");
-//   console.log("Received data:", list);
+  //   console.log("KPI function called");
+  //   console.log("Received data:", list);
   const reference = list.length;
 
   const units = list.reduce((acc, i) => {
@@ -16,7 +16,7 @@ function getKpiS(list) {
   const value = list.reduce((acc, i) => {
     return acc + i.price * i.quantity;
   }, 0);
-  const stockCritique = list.filter(plant => plant.quantity <= 5).length
+  const stockCritique = list.filter((plant) => plant.quantity <= 5).length;
   document.getElementById("kpi-references").textContent = reference;
   document.getElementById("kpi-units").textContent = units;
   document.getElementById("kpi-value").textContent =
@@ -24,7 +24,7 @@ function getKpiS(list) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }) + " DH";
-    document.getElementById("kpi-stocl-critique").textContent = stockCritique
+  document.getElementById("kpi-stocl-critique").textContent = stockCritique;
 }
 
 function displayPlants(plants) {
@@ -88,13 +88,14 @@ function displayPlants(plants) {
   });
 }
 
+const plantForm = document.getElementById("plant-form");
 const ajoutButtn = document.getElementById("ajoutBtn");
+
 ajoutButtn.addEventListener("click", function (e) {
   e.preventDefault();
   plantForm.classList.toggle("hidden");
+  plantForm.scrollIntoView({ behavior: "smooth" });
 });
-
-const plantForm = document.getElementById("plant-form");
 
 let annuleBtnClicket = false;
 const AnnulerBrn = document.getElementById("AnnulerBrn");
@@ -175,7 +176,7 @@ const inputSupprimer = document.getElementById("inputSupprimer");
 const ajoutToModifier = document.getElementById("ajoutToModifier");
 const deletConvermation = document.getElementById("delet-convermation");
 const cancelDelet = document.getElementById("cancel-delet");
-const confirmDelet = document.getElementById("confirm-delet")
+const confirmDelet = document.getElementById("confirm-delet");
 
 inputModifer.addEventListener("input", (e) => {
   let index = plants.findIndex((plant) => plant.id === inputModifer.value);
@@ -194,7 +195,9 @@ modifieBtn.addEventListener("click", function () {
 supprimeBtn.addEventListener("click", function () {
   inputSupprimer.classList.remove("hidden");
 });
+// const chercheSection = document.getElementById("chercheSection")
 inputSupprimer.addEventListener("input", (e) => {
+  document.getElementById("divCherch").classList.add("hidden");
   deletConvermation.classList.remove("hidden");
   // inputSupprimer.classList.add("hidden") to fix ???
 });
@@ -202,54 +205,114 @@ cancelDelet.addEventListener("click", function () {
   deletConvermation.classList.add("hidden");
   inputSupprimer.value = "";
   inputSupprimer.classList.add("hidden");
+  document.getElementById("divCherch").classList.remove("hidden");
 });
 
 confirmDelet.addEventListener("click", function () {
   let index = plants.findIndex((plant) => plant.id == inputSupprimer.value);
-  console.log("the index is ",index)
-  console.log(plants[index].name)
+  console.log("the index is ", index);
+  console.log(plants[index].name);
   if (index != -1) {
     plants.splice(index, 1);
     displayPlants(plants);
   }
 
   deletConvermation.classList.add("hidden");
-  inputSupprimer.classList.add("hidden")
+  inputSupprimer.classList.add("hidden");
   getKpiS(plants);
 });
-//pagination 
+//pagination
 let currentPage = 1;
-const plantsPerPage = 8
-const prevBtn = document.getElementById("prev-btn")
+const plantsPerPage = 8;
+const prevBtn = document.getElementById("prev-btn");
 const nextBtn = document.getElementById("next-btn");
 const pageInfo = document.getElementById("page-info");
 
-function getTotalpage(){
-    return Math.ceil(plants.length / plantsPerPage)
+function getTotalpage() {
+  return Math.ceil(plants.length / plantsPerPage);
 }
-function getPaginatedPlants(){
-    const startIndex = (currentPage -1)/ plantsPerPage;
-    const endIndex = startIndex + plantsPerPage;
-    return plants.slice(startIndex, endIndex)
+function getPaginatedPlants() {
+  const startIndex = (currentPage - 1) / plantsPerPage;
+  const endIndex = startIndex + plantsPerPage;
+  return plants.slice(startIndex, endIndex);
 }
-function updatePagination(){
-    const totalPages = getTotalpage ;
-    displayPlants(getPaginatedPlants())
-    pageInfo.textContent = `Page${currentPage} / ${totalPages}`
-    
+function updatePagination() {
+  const totalPages = getTotalpage;
+  displayPlants(getPaginatedPlants());
+  pageInfo.textContent = `Page${currentPage} / ${totalPages}`;
 }
 nextBtn.addEventListener("click", () => {
-    if (currentPage < getTotalPages()) {
-        currentPage++;
-        updatePagination();
-    }
+  if (currentPage < getTotalPages()) {
+    currentPage++;
+    updatePagination();
+  }
 });
 
 prevBtn.addEventListener("click", () => {
-    if (currentPage > 1) {
-        currentPage--;
-        updatePagination();
-    }
+  if (currentPage > 1) {
+    currentPage--;
+    updatePagination();
+  }
+});
+const chercheInput = document.getElementById("motCleCherch");
+const cherchBtn = document.getElementById("cherchBtn");
+cherchBtn.addEventListener("click", function () {
+  const searchValue = chercheInput.value.trim().toLowerCase();
+  if (searchValue == "") {
+    displayPlants(plants);
+    return;
+  }
+  const plantFound = plants.filter((plant) =>
+    plant.name.toLowerCase().includes(searchValue),
+  );
+  console.log(plantFound);
+  displayPlants(plantFound);
+});
+
+const FiltrerBtn = document.getElementById("FiltrerBtn");
+const categoryFilter = document.getElementById("categoryFilter");
+
+FiltrerBtn.addEventListener("click", function () {
+  const selectedOption = categoryFilter.value;
+  if (selectedOption === "") {
+    displayPlants(plants);
+    return;
+  }
+  const filtredPlants = plants.filter(
+    (plant) => plant.category === selectedOption,
+  );
+  displayPlants(filtredPlants);
+});
+const sortFilter = document.getElementById("sortFilter");
+const trieBtn = document.getElementById("trieBtn");
+
+trieBtn.addEventListener("click", function () {
+  const selectedTrie = sortFilter.value;
+  if (selectedTrie == "") {
+    displayPlants(plants);
+    return;
+  }
+  const sortedPlants = [...plants];
+  switch (selectedTrie) {
+    case "nameAZ":
+      sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case "nameZA":
+      sortedPlants.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+    case "pricecroissant":
+      sortedPlants.sort((a, b) => a.price - b.price);
+      break;
+    case "pricedecroissant":
+      sortedPlants.sort((a, b) => b.price - a.price);
+      break;
+    case "quantity-asc":
+      sortedPlants.sort((a, b) => a.quantity - b.quantity);
+      break;
+      default:
+        break;
+  }
+  displayPlants(sortedPlants)
 });
 
 displayPlants(plants);
