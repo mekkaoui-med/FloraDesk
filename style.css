@@ -268,7 +268,15 @@ dd {
     border:2px solid #111310;
 }
 #inputModifer{
-    width: 100%;
+    width: 30%;
+  padding: 0.6rem;
+  background-color: #abf195;
+  border: 1px solid #196626;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+#inputSupprimer{
+     width: 30%;
   padding: 0.6rem;
   background-color: #abf195;
   border: 1px solid #196626;
@@ -278,3 +286,29 @@ dd {
 .colors{
     color: rgb(212, 11, 11);
 }
+#delet-convermation{
+    
+    border: 2px solid black;
+    border-radius: 12%;
+    background-color: #91e35d;
+    width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 15px 0;
+    
+}
+#cancel-delet{
+    background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+    margin-right: 15px;
+}
+#confirm-delet{
+     background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+    margin-top: 15px;
+}
+
