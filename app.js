@@ -6,8 +6,8 @@ const plantsCards = document.getElementById("plants-cards");
 getKpiS(plants);
 
 function getKpiS(list) {
-  console.log("KPI function called");
-  console.log("Received data:", list);
+//   console.log("KPI function called");
+//   console.log("Received data:", list);
   const reference = list.length;
 
   const units = list.reduce((acc, i) => {
@@ -16,6 +16,7 @@ function getKpiS(list) {
   const value = list.reduce((acc, i) => {
     return acc + i.price * i.quantity;
   }, 0);
+  const stockCritique = list.filter(plant => plant.quantity <= 5).length
   document.getElementById("kpi-references").textContent = reference;
   document.getElementById("kpi-units").textContent = units;
   document.getElementById("kpi-value").textContent =
@@ -23,6 +24,7 @@ function getKpiS(list) {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }) + " DH";
+    document.getElementById("kpi-stocl-critique").textContent = stockCritique
 }
 
 function displayPlants(plants) {
@@ -214,6 +216,40 @@ confirmDelet.addEventListener("click", function () {
   deletConvermation.classList.add("hidden");
   inputSupprimer.classList.add("hidden")
   getKpiS(plants);
+});
+//pagination 
+let currentPage = 1;
+const plantsPerPage = 8
+const prevBtn = document.getElementById("prev-btn")
+const nextBtn = document.getElementById("next-btn");
+const pageInfo = document.getElementById("page-info");
+
+function getTotalpage(){
+    return Math.ceil(plants.length / plantsPerPage)
+}
+function getPaginatedPlants(){
+    const startIndex = (currentPage -1)/ plantsPerPage;
+    const endIndex = startIndex + plantsPerPage;
+    return plants.slice(startIndex, endIndex)
+}
+function updatePagination(){
+    const totalPages = getTotalpage ;
+    displayPlants(getPaginatedPlants())
+    pageInfo.textContent = `Page${currentPage} / ${totalPages}`
+    
+}
+nextBtn.addEventListener("click", () => {
+    if (currentPage < getTotalPages()) {
+        currentPage++;
+        updatePagination();
+    }
+});
+
+prevBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+        currentPage--;
+        updatePagination();
+    }
 });
 
 displayPlants(plants);

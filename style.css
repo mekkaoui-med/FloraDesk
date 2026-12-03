@@ -311,4 +311,33 @@ dd {
     padding: 2px;
     margin-top: 15px;
 }
+.pagination{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+#prev-btn{
+     background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+    margin-top: 15px;
+}
+#prev-btn:hover{
+    transform: translateY(-2px);
+    border:2px solid #111310;
+}
+#next-btn{
+     background-color:#b1ed9b;
+    border: 1px solid;
+    border-radius:  5px;
+    padding: 2px;
+    margin-top: 15px;
+}
+#next-btn:hover{
+    transform: translateY(-2px);
+    border:2px solid #111310;
+}
 

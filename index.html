@@ -21,6 +21,10 @@
           <dt>Valeur totale de l'inventaire :</dt>
           <dd id="kpi-value"></dd>
         </div>
+        <div class="kpi">
+          <dt>Stocks critiques :</dt>
+          <dd id="kpi-stocl-critique"></dd>
+        </div>
         <div>
           <!-- <button class="ajoutButton" id="ajoutBtn">Ajouter Une plant</button> -->
         </div>
@@ -137,7 +141,11 @@
         </div>
       </form>
       <section id="plants-cards" class="cards-grid"></section>
-      <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+      <div class="pagination">
+        <button id="prev-btn">Previous</button>
+        <span id="page-info"></span>
+        <button id="next-btn">Next</button>
+      </div>
     </main>
     <script type="module" src="app.js"></script>
   </body>
