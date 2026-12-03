@@ -58,6 +58,43 @@
       </section>
     </header>
     <main>
+      <div class="" id="divCherch">
+        <section id="chercheSection">
+          <div id="cherchContainer">
+            <label for="motCleCherch">Quelle plante cherchez-vous ?</label>
+            <input id="motCleCherch" type="text" name="motCleCherch" />
+            <small class="error-message" id="cherchError"></small>
+            <button class="cherchBtn" id="cherchBtn">cherche</button>
+          </div>
+          <div id="cherchContainer">
+            <label for="categoryFilter">Filtrer par catégorie</label>
+
+            <select id="categoryFilter" name="categoryFilter">
+              <option value="">Toutes les catégories</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <button class="cherchBtn" id="FiltrerBtn">Filtrer</button>
+          </div>
+          <div id="cherchContainer">
+            <label for="sortFilter">Trier par </label>
+
+            <select id="sortFilter" name="sortFilter">
+              <option value="">Ordre par défaut</option>
+              <option value="nameAZ">Nom(A-Z)</option>
+              <option value="nameZA">Nom(Z-A)</option>
+              <option value="pricecroissant">Prix (croissant)</option>
+              <option value="pricedecroissant">Prix (décroissant)</option>
+              <option value="quantity">Stock (croissant) </option>
+              <option value="quantity">Stock (décroissant)</option>
+            </select>
+            <button class="cherchBtn" id="trieBtn">Trie</button>
+          </div>
+        </section>
+      </div>
       <section id="delet-convermation" class="hidden">
         <p>Êtes-vous sûr de vouloir supprimer cet identifiant ?</p>
         <div>
