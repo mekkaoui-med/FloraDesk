@@ -315,4 +315,16 @@ trieBtn.addEventListener("click", function () {
   displayPlants(sortedPlants)
 });
 
+const metioDialog = document.getElementById("metioDialog")
+const cityInput = document.getElementById("city")
+const dialog = document.getElementById("searchDialog")
+
+metioDialog.addEventListener("click", (e) => {
+    e.preventDefault();
+  cityInput.value = "";
+  dialog.showModal();
+  cityInput.focus();
+});
+
+
 displayPlants(plants);
