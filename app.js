@@ -101,8 +101,8 @@ ajoutButtn.addEventListener("click", function (e) {
     modifieBtn.classList.remove("hidden")
 
   plantForm.scrollIntoView({ behavior: "smooth" });
-  if(ajoutButtn.textContent === "Modifier"){
-    ajoutButtn.textContent = "Ajouter"
+  if(ajoutToModifier.textContent === "Modifier"){
+    ajoutToModifier.textContent = "Ajouter"
   }
   inputSupprimer.classList.add("hidden")
   weatherResult.classList.add("hidden");
