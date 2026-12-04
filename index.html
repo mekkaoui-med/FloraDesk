@@ -58,13 +58,25 @@
       </section>
     </header>
     <main>
+      <section id="weatherResult" class="hidden">
+        <h2 id="cityName"></h2>
+        <p id="country"></p>
+        <p>Température: <span id="temperature">--</span> °C</p>
+        <p>Température ressentie: <span id="feelsLike">--</span> °C</p>
+        <p>Humidité: <span id="humidity">--</span> %</p>
+        <p>Vitesse du vent: <span id="windSpeed">--</span> km/h</p>
+        <button id="fermeWeatherResult">fermer</button>
+      </section>
       <dialog id="searchDialog">
         <h2>Rechercher une ville</h2>
         <input id="city" type="text" placeholder="Nom de la ville" />
         <div class="actions">
           <button id="closeDialog" class="secondary">Annuler</button>
-          <button id="search">Rechercher</button>
+          <button id="searchCity">Rechercher</button>
         </div>
+        <p id="dialogerror" class="hidden">
+          Veuillez saisir un nom de ville valide
+        </p>
       </dialog>
 
       <div class="" id="divCherch">
