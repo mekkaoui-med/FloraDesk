@@ -576,6 +576,52 @@ dd {
   background-color: #216217;
   color: white;
 }
+#dialogerror{
+    margin-top: 20px;
+    text-align: center;
+    color: red;
+}
+body{
+  background-color: #b1ed9b;
+}
 
+#weatherResult {
+  background-color: #3bd676;
+    max-width: 400px;
+    margin: 24px auto;
+    padding: 24px;
+    background: #f0fbe9;
+    border: 2px solid #a0ed84;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
 
+#cityName {
+    font-size: 1.8rem;
+    color: #1f2937;
+}
 
+#country {
+    margin-bottom: 16px;
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+#weatherResult p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    color: #060605;
+}
+
+#weatherResult span {
+    font-weight: bold;
+}
+
+#temperature {
+    font-size: 1.4rem;
+    color: rgb(73, 90, 237);
+}
+#fermeWeatherResult{
+
+}

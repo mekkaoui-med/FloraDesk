@@ -1,5 +1,7 @@
 import data from "./plants.json" with { type: "json" };
 import { validateInput } from "./validation.js";
+import { gitWeather, gitCoordonee } from "./api.js";
+
 const plants = data.plants;
 const plantsCards = document.getElementById("plants-cards");
 
@@ -309,22 +311,96 @@ trieBtn.addEventListener("click", function () {
     case "quantity-asc":
       sortedPlants.sort((a, b) => a.quantity - b.quantity);
       break;
-      default:
-        break;
+    default:
+      break;
   }
-  displayPlants(sortedPlants)
+  displayPlants(sortedPlants);
 });
 
-const metioDialog = document.getElementById("metioDialog")
-const cityInput = document.getElementById("city")
-const dialog = document.getElementById("searchDialog")
-
+const metioDialog = document.getElementById("metioDialog");
+const cityInput = document.getElementById("city");
+const dialog = document.getElementById("searchDialog");
+const closeDialog = document.getElementById("closeDialog");
+const searchCity = document.getElementById("searchCity");
 metioDialog.addEventListener("click", (e) => {
-    e.preventDefault();
+  e.preventDefault();
   cityInput.value = "";
   dialog.showModal();
   cityInput.focus();
 });
 
+closeDialog.addEventListener("click", () => {
+  dialog.close();
+});
+const dialogerror = document.getElementById("dialogerror");
+const cityName = document.getElementById("cityName");
+const country = document.getElementById("country");
+const temperature = document.getElementById("temperature");
+const feelsLike = document.getElementById("feelsLike");
+const humidity = document.getElementById("humidity");
+const windSpeed = document.getElementById("windSpeed");
+const weatherDescription = document.getElementById("weatherDescription");
+const weatherResult = document.getElementById("weatherResult");
+const fermerBtn = document.getElementById("fermeWeatherResult")
+
+fermerBtn.addEventListener("click",(e)=>{
+  e.preventDefault()
+  weatherResult.classList.add("hidden")
+})
+
+searchCity.addEventListener("click", async () => {
+  const city = cityInput.value.trim();
+  if (city === "") {
+    dialogerror.classList.remove("hidden");
+    return;
+  }
+  dialogerror.textContent = "";
+  // dialog.close();
+  try {
+    const cityData = await gitCoordonee(city);
+    const weather = await gitWeather(cityData.latitude, cityData.longitude);
+    console.log(await gitWeather(cityData.latitude, cityData.longitude));
+    cityName.textContent = cityData.name;
+    country.textContent = cityData.country;
+    console.log("work here also", cityData.latitude);
+
+    temperature.textContent = await weather.current.temperature_2m;
+    feelsLike.textContent = weather.current.apparent_temperature;
+    humidity.textContent = weather.current.relative_humidity_2m;
+    windSpeed.textContent = weather.current.wind_speed_10m;
+    weatherDescription.textContent = weatherDescription(weather.current.weather_code);
+  } catch (error) {
+    dialogerror.textContent = error.message;
+  }
+
+  dialog.close();
+  weatherResult.classList.remove("hidden");
+});
+
+function getWeatherDescription(code) {
+  const weatherCodes = {
+    0: "Ciel dégagé",
+    1: "Principalement dégagé",
+    2: "Partiellement nuageux",
+    3: "Couvert",
+    45: "Brouillard",
+    48: "Brouillard givrant",
+    51: "Bruine légère",
+    53: "Bruine modérée",
+    55: "Bruine dense",
+    61: "Pluie faible",
+    63: "Pluie modérée",
+    65: "Forte pluie",
+    71: "Chute de neige faible",
+    73: "Chute de neige modérée",
+    75: "Forte chute de neige",
+    80: "Averses de pluie faibles",
+    81: "Averses de pluie modérées",
+    82: "Averses de pluie violentes",
+    95: "Orage",
+  };
+
+  return weatherCodes[code] || "Condition météo inconnue";
+}
 
 displayPlants(plants);
