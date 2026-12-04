@@ -76,6 +76,7 @@ function displayPlants(plants) {
     price.className = "card-price";
     price.textContent = `Price : ${plant.price} DH`;
 
+
     plantCarrd.append(
       name,
       scientificName,
@@ -95,8 +96,16 @@ const ajoutButtn = document.getElementById("ajoutBtn");
 
 ajoutButtn.addEventListener("click", function (e) {
   e.preventDefault();
-  plantForm.classList.toggle("hidden");
+  plantForm.classList.remove("hidden");
+    inputModifer.classList.add("hidden");
+    modifieBtn.classList.remove("hidden")
+
   plantForm.scrollIntoView({ behavior: "smooth" });
+  if(ajoutButtn.textContent === "Modifier"){
+    ajoutButtn.textContent = "Ajouter"
+  }
+  inputSupprimer.classList.add("hidden")
+  weatherResult.classList.add("hidden");
 });
 
 let annuleBtnClicket = false;
@@ -187,15 +196,25 @@ inputModifer.addEventListener("input", (e) => {
   plantPrice.value = plants[index].price;
   plantQuantite.value = plants[index].quantity;
 });
+let modifieBtnIsClicked = false;
 modifieBtn.addEventListener("click", function () {
+  modifieBtnIsClicked = true;
   plantForm.classList.remove("hidden");
   modifieBtn.classList.add("hidden");
+  inputSupprimer.classList.add("hidden")
   inputModifer.classList.remove("hidden");
+  weatherResult.classList.add("hidden");
   // console.log("hena khedam")
   ajoutToModifier.textContent = "Modifier";
 });
 supprimeBtn.addEventListener("click", function () {
   inputSupprimer.classList.remove("hidden");
+      weatherResult.classList.add("hidden");
+
+  if(modifieBtnIsClicked){
+    inputModifer.classList.add("hidden")
+    plantForm.classList.add("hidden")
+  }
 });
 // const chercheSection = document.getElementById("chercheSection")
 inputSupprimer.addEventListener("input", (e) => {
@@ -326,6 +345,11 @@ metioDialog.addEventListener("click", (e) => {
   e.preventDefault();
   cityInput.value = "";
   dialog.showModal();
+  plantForm.classList.add("hidden")
+  inputModifer.classList.add("hidden")
+  inputSupprimer.classList.add("hidden")
+  deletConvermation.classList.add("hidden")
+
   cityInput.focus();
 });
 
@@ -339,7 +363,7 @@ const temperature = document.getElementById("temperature");
 const feelsLike = document.getElementById("feelsLike");
 const humidity = document.getElementById("humidity");
 const windSpeed = document.getElementById("windSpeed");
-const weatherDescription = document.getElementById("weatherDescription");
+// const weatherDescription = document.getElementById("weatherDescription");
 const weatherResult = document.getElementById("weatherResult");
 const fermerBtn = document.getElementById("fermeWeatherResult")
 
@@ -368,7 +392,7 @@ searchCity.addEventListener("click", async () => {
     feelsLike.textContent = weather.current.apparent_temperature;
     humidity.textContent = weather.current.relative_humidity_2m;
     windSpeed.textContent = weather.current.wind_speed_10m;
-    weatherDescription.textContent = weatherDescription(weather.current.weather_code);
+    // weatherDescription.textContent = getWeatherDescription(weather.current.weather_code);
   } catch (error) {
     dialogerror.textContent = error.message;
   }
@@ -377,30 +401,6 @@ searchCity.addEventListener("click", async () => {
   weatherResult.classList.remove("hidden");
 });
 
-function getWeatherDescription(code) {
-  const weatherCodes = {
-    0: "Ciel dégagé",
-    1: "Principalement dégagé",
-    2: "Partiellement nuageux",
-    3: "Couvert",
-    45: "Brouillard",
-    48: "Brouillard givrant",
-    51: "Bruine légère",
-    53: "Bruine modérée",
-    55: "Bruine dense",
-    61: "Pluie faible",
-    63: "Pluie modérée",
-    65: "Forte pluie",
-    71: "Chute de neige faible",
-    73: "Chute de neige modérée",
-    75: "Forte chute de neige",
-    80: "Averses de pluie faibles",
-    81: "Averses de pluie modérées",
-    82: "Averses de pluie violentes",
-    95: "Orage",
-  };
 
-  return weatherCodes[code] || "Condition météo inconnue";
-}
 
 displayPlants(plants);
