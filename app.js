@@ -168,6 +168,7 @@ if (ajoutToModifier.textContent === "Modifier") {
   // Reset the form
   plantForm.reset();
   plantForm.classList.add("hidden");
+  inputModifer.classList.add("hidden")
   inputModifer.value = "";
   editingId = null;
 
@@ -181,6 +182,9 @@ if (ajoutToModifier.textContent === "Modifier") {
     console.log("work here");
     plants[index].price = plantPrice.value;
     plants[index].quantity = plantQuantite.value;
+    
+
+
     displayPlants(plants);
   }
 });
@@ -227,6 +231,7 @@ modifieBtn.addEventListener("click", function () {
   inputSupprimer.classList.add("hidden");
   inputModifer.classList.remove("hidden");
   weatherResult.classList.add("hidden");
+
   // console.log("hena khedam")
   ajoutToModifier.textContent = "Modifier";
 
