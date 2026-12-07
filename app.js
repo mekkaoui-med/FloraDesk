@@ -148,7 +148,6 @@ if (ajoutToModifier.textContent === "Modifier") {
     return;
   }
 
-  // Update the selected plant
   plants[index] = {
     ...plants[index],
     name: plantName.value.trim(),
@@ -161,11 +160,9 @@ if (ajoutToModifier.textContent === "Modifier") {
     watering: plantWatring.value,
   };
 
-  // Refresh the interface
   displayPlants(plants);
   getKpiS(plants);
 
-  // Reset the form
   plantForm.reset();
   plantForm.classList.add("hidden");
   inputModifer.classList.add("hidden")
@@ -272,38 +269,7 @@ confirmDelet.addEventListener("click", function () {
   getKpiS(plants);
 });
 //pagination
-let currentPage = 1;
-const plantsPerPage = 8;
-const prevBtn = document.getElementById("prev-btn");
-const nextBtn = document.getElementById("next-btn");
-const pageInfo = document.getElementById("page-info");
 
-function getTotalpage() {
-  return Math.ceil(plants.length / plantsPerPage);
-}
-function getPaginatedPlants() {
-  const startIndex = (currentPage - 1) / plantsPerPage;
-  const endIndex = startIndex + plantsPerPage;
-  return plants.slice(startIndex, endIndex);
-}
-function updatePagination() {
-  const totalPages = getTotalpage;
-  displayPlants(getPaginatedPlants());
-  pageInfo.textContent = `Page${currentPage} / ${totalPages}`;
-}
-nextBtn.addEventListener("click", () => {
-  if (currentPage < getTotalPages()) {
-    currentPage++;
-    updatePagination();
-  }
-});
-
-prevBtn.addEventListener("click", () => {
-  if (currentPage > 1) {
-    currentPage--;
-    updatePagination();
-  }
-});
 const chercheInput = document.getElementById("motCleCherch");
 const cherchBtn = document.getElementById("cherchBtn");
 cherchBtn.addEventListener("click", function () {
