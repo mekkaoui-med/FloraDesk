@@ -137,39 +137,43 @@ plantForm.addEventListener("input", (e) => {
 
 plantForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  if (ajoutToModifier.textContent === "Ajouter") {
-    const inputs = plantForm.querySelectorAll("input");
-    let isValid = true;
-    inputs.forEach((input) => {
-      if (!validateInput(input)) {
-        isValid = false;
-      }
-    });
-    if (!isValid) {
-      plantForm.querySelectorAll('[aria-invalid="true"]')?.focus();
-      return;
-    }
-    const newPlant = {
-      id:
-        plants.length > 0
-          ? Math.max(...plants.map((plant) => plant.id)) + 1
-          : 1,
-      name: plantName.value.trim(),
-      price: Number(plantPrice.value),
-      quantity: Number(plantQuantite.value),
-      scientificName: nomscientifique.value.trim(),
-      category: plantcategory.value,
-      exposition: plantexposition.value,
-      image: plantImage.value.trim(),
-      watering: plantWatring.value,
-    };
-    plants.unshift(newPlant);
-    console.log("the array add", plants);
-    displayPlants(plants);
 
-    // plantForm.reset();
-    getKpiS(plants);
+if (ajoutToModifier.textContent === "Modifier") {
+  const index = plants.findIndex(
+    (plant) => plant.id === editingId
+  );
+
+  if (index === -1) {
+    console.log("Plant not found");
+    return;
   }
+
+  // Update the selected plant
+  plants[index] = {
+    ...plants[index],
+    name: plantName.value.trim(),
+    price: Number(plantPrice.value),
+    quantity: Number(plantQuantite.value),
+    scientificName: nomscientifique.value.trim(),
+    category: plantcategory.value,
+    exposition: plantexposition.value,
+    image: plantImage.value.trim(),
+    watering: plantWatring.value,
+  };
+
+  // Refresh the interface
+  displayPlants(plants);
+  getKpiS(plants);
+
+  // Reset the form
+  plantForm.reset();
+  plantForm.classList.add("hidden");
+  inputModifer.value = "";
+  editingId = null;
+
+  // console.log("Plant modified successfully!");
+}
+
 
   if (ajoutToModifier.textContent === "Modifier") {
     let index = plants.findIndex((plant) => plant.name === plantName.value);
@@ -190,14 +194,31 @@ const deletConvermation = document.getElementById("delet-convermation");
 const cancelDelet = document.getElementById("cancel-delet");
 const confirmDelet = document.getElementById("confirm-delet");
 
-inputModifer.addEventListener("input", (e) => {
-  let index = plants.findIndex((plant) => plant.id === inputModifer.value);
-  plantName.value = plants[index].name;
-  plantName.classList.add("colors");
-  plantPrice.value = plants[index].price;
-  plantQuantite.value = plants[index].quantity;
+
+inputModifer.addEventListener("input", () => {
+  const id = inputModifer.value.trim();
+
+  const plant = plants.find((plant) => plant.id === id);
+
+  if (!plant) {
+    editingId = null;
+    return;
+  }
+
+  editingId = plant.id;
+
+  plantName.value = plant.name;
+  plantPrice.value = plant.price;
+  plantQuantite.value = plant.quantity;
+  nomscientifique.value = plant.scientificName;
+  plantcategory.value = plant.category;
+  plantexposition.value = plant.exposition;
+  plantImage.value = plant.image;
+  plantWatring.value = plant.watering;
 });
+
 let modifieBtnIsClicked = false;
+let editingId = null;
 modifieBtn.addEventListener("click", function () {
   swap(document.getElementById("divCherch"), plantForm);
   modifieBtnIsClicked = true;
@@ -208,6 +229,7 @@ modifieBtn.addEventListener("click", function () {
   weatherResult.classList.add("hidden");
   // console.log("hena khedam")
   ajoutToModifier.textContent = "Modifier";
+
 });
 supprimeBtn.addEventListener("click", function () {
   inputSupprimer.classList.remove("hidden");
