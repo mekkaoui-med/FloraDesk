@@ -421,7 +421,10 @@ searchCity.addEventListener("click", async () => {
     }
 
 });
-
+fermerBtn.addEventListener("click",function(){
+  weatherResult.classList.add("hidden")
+  // dialog.scrollIntoView({ behavior: "smooth" })
+})
 
 function swap(a,b){
   const  tmpDev = document.createElement("div")
