@@ -166,6 +166,7 @@ if (ajoutToModifier.textContent === "Modifier") {
   plantForm.reset();
   plantForm.classList.add("hidden");
   inputModifer.classList.add("hidden")
+  modifieBtn.classList.remove("hidden")
   inputModifer.value = "";
   editingId = null;
 

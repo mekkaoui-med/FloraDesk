@@ -658,3 +658,153 @@ body{
     line-height: 1.6;
     font-size: 14px;
 }
+
+
+
+@media (max-width: 900px) {
+
+    .floraHeader {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navBar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .kpi {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #inputModifer,
+    #inputSupprimer {
+        width: 60%;
+    }
+
+    #delet-convermation {
+        width: 90%;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    /* Header */
+    .floraHeader {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .navBar ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .kpi {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    dl {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #btnSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btns,
+    .ajoutButton {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Form */
+    .plant-grid-form {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    #inputModifer,
+    #inputSupprimer {
+        width: 100%;
+    }
+
+    #delet-convermation {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #chercheSection {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    #weatherResult {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #cityName {
+        font-size: 1.4rem;
+    }
+
+    #searchDialog .actions {
+        flex-direction: column;
+    }
+
+    #searchDialog button {
+        width: 100%;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    
+
+
+@media (max-width: 375px) {
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .card-title {
+        font-size: 1rem;
+    }
+
+    .card-price {
+        font-size: 1.1rem;
+    }
+
+    #searchDialog {
+        padding: 1rem;
+    }
+
+    .pagination {
+        gap: 5px;
+    }
+}
+}
