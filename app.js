@@ -96,6 +96,8 @@ const ajoutButtn = document.getElementById("ajoutBtn");
 
 ajoutButtn.addEventListener("click", function (e) {
   e.preventDefault();
+    swap(document.getElementById("divCherch"),plantForm)
+
   plantForm.classList.remove("hidden");
     inputModifer.classList.add("hidden");
     modifieBtn.classList.remove("hidden")
@@ -198,6 +200,7 @@ inputModifer.addEventListener("input", (e) => {
 });
 let modifieBtnIsClicked = false;
 modifieBtn.addEventListener("click", function () {
+  swap(document.getElementById("divCherch"),plantForm)
   modifieBtnIsClicked = true;
   plantForm.classList.remove("hidden");
   modifieBtn.classList.add("hidden");
@@ -208,6 +211,7 @@ modifieBtn.addEventListener("click", function () {
   ajoutToModifier.textContent = "Modifier";
 });
 supprimeBtn.addEventListener("click", function () {
+  
   inputSupprimer.classList.remove("hidden");
       weatherResult.classList.add("hidden");
 
@@ -327,9 +331,11 @@ trieBtn.addEventListener("click", function () {
     case "pricedecroissant":
       sortedPlants.sort((a, b) => b.price - a.price);
       break;
-    case "quantity-asc":
+    case "quantitycroissant":
       sortedPlants.sort((a, b) => a.quantity - b.quantity);
       break;
+      case "quantitydécroissant":
+        sortedPlants.sort((a,b) => b.quantity - a.quantity)
     default:
       break;
   }
@@ -361,45 +367,68 @@ const cityName = document.getElementById("cityName");
 const country = document.getElementById("country");
 const temperature = document.getElementById("temperature");
 const feelsLike = document.getElementById("feelsLike");
-const humidity = document.getElementById("humidity");
+const précipitations = document.getElementById("précipitations");
 const windSpeed = document.getElementById("windSpeed");
 // const weatherDescription = document.getElementById("weatherDescription");
 const weatherResult = document.getElementById("weatherResult");
-const fermerBtn = document.getElementById("fermeWeatherResult")
+const fermerBtn = document.getElementById("fermeWeatherResult");
+const loading = document.getElementById("loading");
 
-fermerBtn.addEventListener("click",(e)=>{
-  e.preventDefault()
-  weatherResult.classList.add("hidden")
-})
 
 searchCity.addEventListener("click", async () => {
-  const city = cityInput.value.trim();
-  if (city === "") {
-    dialogerror.classList.remove("hidden");
-    return;
-  }
-  dialogerror.textContent = "";
-  // dialog.close();
-  try {
-    const cityData = await gitCoordonee(city);
-    const weather = await gitWeather(cityData.latitude, cityData.longitude);
-    console.log(await gitWeather(cityData.latitude, cityData.longitude));
-    cityName.textContent = cityData.name;
-    country.textContent = cityData.country;
-    console.log("work here also", cityData.latitude);
 
-    temperature.textContent = await weather.current.temperature_2m;
-    feelsLike.textContent = weather.current.apparent_temperature;
-    humidity.textContent = weather.current.relative_humidity_2m;
-    windSpeed.textContent = weather.current.wind_speed_10m;
-    // weatherDescription.textContent = getWeatherDescription(weather.current.weather_code);
-  } catch (error) {
-    dialogerror.textContent = error.message;
-  }
+    const city = cityInput.value.trim();
 
-  dialog.close();
-  weatherResult.classList.remove("hidden");
+    if (city === "") {
+        dialogerror.classList.remove("hidden");
+        dialogerror.textContent = "Veuillez saisir une ville";
+        return;
+    }
+
+    dialogerror.textContent = "";
+    loading.textContent = "Recherche de la météo en cours...";
+
+    searchCity.disabled = true;
+
+    try {
+        const cityData = await gitCoordonee(city);
+
+        const weather = await gitWeather(
+            cityData.latitude,
+            cityData.longitude
+        );
+
+        cityName.textContent = cityData.name;
+        country.textContent = cityData.country;
+
+        temperature.textContent = `${weather.current.temperature_2m} °C`;
+        feelsLike.textContent = `${weather.current.apparent_temperature} °C`;
+        précipitations.textContent = `${weather.current.precipitation} mm`;
+        windSpeed.textContent = `${weather.current.wind_speed_10m} km/h`;
+
+        dialog.close();
+        weatherResult.classList.remove("hidden");
+
+    } catch (error) {
+        dialogerror.classList.remove("hidden")
+        dialogerror.textContent = error.message;
+
+    } finally {
+
+        loading.textContent = "";
+        searchCity.disabled = false;
+
+    }
+
 });
+
+
+function swap(a,b){
+  const  tmpDev = document.createElement("div")
+  a.replaceWith(tmpDev);
+  b.replaceWith(a);
+  tmpDev.replaceWith(b)
+}
 
 
 

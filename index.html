@@ -63,7 +63,7 @@
         <p id="country"></p>
         <p>Température: <span id="temperature">--</span> °C</p>
         <p>Température ressentie: <span id="feelsLike">--</span> °C</p>
-        <p>Humidité: <span id="humidity">--</span> %</p>
+        <p>précipitations: <span id="précipitations">--</span> %</p>
         <p>Vitesse du vent: <span id="windSpeed">--</span> km/h</p>
         <button id="fermeWeatherResult">fermer</button>
       </section>
@@ -74,6 +74,7 @@
           <button id="closeDialog" class="secondary">Annuler</button>
           <button id="searchCity">Rechercher</button>
         </div>
+        <p id="loading"></p>
         <p id="dialogerror" class="hidden">
           Veuillez saisir un nom de ville valide
         </p>
@@ -109,8 +110,8 @@
               <option value="nameZA">Nom(Z-A)</option>
               <option value="pricecroissant">Prix (croissant)</option>
               <option value="pricedecroissant">Prix (décroissant)</option>
-              <option value="quantity">Stock (croissant)</option>
-              <option value="quantity">Stock (décroissant)</option>
+              <option value="quantitycroissant">Stock (croissant)</option>
+              <option value="quantitydécroissant">Stock (décroissant)</option>
             </select>
             <button class="cherchBtn" id="trieBtn">Trie</button>
           </div>

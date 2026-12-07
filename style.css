@@ -628,3 +628,14 @@ body{
     border-radius:  5px;
     padding: 2px;
 }
+#loading {
+    color: #2d8a55;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+#search:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
