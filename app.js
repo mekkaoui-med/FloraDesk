@@ -76,7 +76,6 @@ function displayPlants(plants) {
     price.className = "card-price";
     price.textContent = `Price : ${plant.price} DH`;
 
-
     plantCarrd.append(
       name,
       scientificName,
@@ -96,17 +95,17 @@ const ajoutButtn = document.getElementById("ajoutBtn");
 
 ajoutButtn.addEventListener("click", function (e) {
   e.preventDefault();
-    swap(document.getElementById("divCherch"),plantForm)
+  swap(document.getElementById("divCherch"), plantForm);
 
   plantForm.classList.remove("hidden");
-    inputModifer.classList.add("hidden");
-    modifieBtn.classList.remove("hidden")
+  inputModifer.classList.add("hidden");
+  modifieBtn.classList.remove("hidden");
 
   plantForm.scrollIntoView({ behavior: "smooth" });
-  if(ajoutToModifier.textContent === "Modifier"){
-    ajoutToModifier.textContent = "Ajouter"
+  if (ajoutToModifier.textContent === "Modifier") {
+    ajoutToModifier.textContent = "Ajouter";
   }
-  inputSupprimer.classList.add("hidden")
+  inputSupprimer.classList.add("hidden");
   weatherResult.classList.add("hidden");
 });
 
@@ -200,24 +199,23 @@ inputModifer.addEventListener("input", (e) => {
 });
 let modifieBtnIsClicked = false;
 modifieBtn.addEventListener("click", function () {
-  swap(document.getElementById("divCherch"),plantForm)
+  swap(document.getElementById("divCherch"), plantForm);
   modifieBtnIsClicked = true;
   plantForm.classList.remove("hidden");
   modifieBtn.classList.add("hidden");
-  inputSupprimer.classList.add("hidden")
+  inputSupprimer.classList.add("hidden");
   inputModifer.classList.remove("hidden");
   weatherResult.classList.add("hidden");
   // console.log("hena khedam")
   ajoutToModifier.textContent = "Modifier";
 });
 supprimeBtn.addEventListener("click", function () {
-  
   inputSupprimer.classList.remove("hidden");
-      weatherResult.classList.add("hidden");
+  weatherResult.classList.add("hidden");
 
-  if(modifieBtnIsClicked){
-    inputModifer.classList.add("hidden")
-    plantForm.classList.add("hidden")
+  if (modifieBtnIsClicked) {
+    inputModifer.classList.add("hidden");
+    plantForm.classList.add("hidden");
   }
 });
 // const chercheSection = document.getElementById("chercheSection")
@@ -334,8 +332,8 @@ trieBtn.addEventListener("click", function () {
     case "quantitycroissant":
       sortedPlants.sort((a, b) => a.quantity - b.quantity);
       break;
-      case "quantitydécroissant":
-        sortedPlants.sort((a,b) => b.quantity - a.quantity)
+    case "quantitydécroissant":
+      sortedPlants.sort((a, b) => b.quantity - a.quantity);
     default:
       break;
   }
@@ -351,10 +349,10 @@ metioDialog.addEventListener("click", (e) => {
   e.preventDefault();
   cityInput.value = "";
   dialog.showModal();
-  plantForm.classList.add("hidden")
-  inputModifer.classList.add("hidden")
-  inputSupprimer.classList.add("hidden")
-  deletConvermation.classList.add("hidden")
+  plantForm.classList.add("hidden");
+  inputModifer.classList.add("hidden");
+  inputSupprimer.classList.add("hidden");
+  deletConvermation.classList.add("hidden");
 
   cityInput.focus();
 });
@@ -374,65 +372,96 @@ const weatherResult = document.getElementById("weatherResult");
 const fermerBtn = document.getElementById("fermeWeatherResult");
 const loading = document.getElementById("loading");
 
+const careAdvice = document.getElementById("careAdvice");
 
 searchCity.addEventListener("click", async () => {
+  const city = cityInput.value.trim();
 
-    const city = cityInput.value.trim();
+  if (city === "") {
+    dialogerror.classList.remove("hidden");
+    dialogerror.textContent = "Veuillez saisir une ville";
+    return;
+  }
 
-    if (city === "") {
-        dialogerror.classList.remove("hidden");
-        dialogerror.textContent = "Veuillez saisir une ville";
-        return;
-    }
+  dialogerror.textContent = "";
+  loading.textContent = "Recherche de la météo en cours...";
 
-    dialogerror.textContent = "";
-    loading.textContent = "Recherche de la météo en cours...";
+  searchCity.disabled = true;
 
-    searchCity.disabled = true;
+  try {
+    const cityData = await gitCoordonee(city);
 
-    try {
-        const cityData = await gitCoordonee(city);
+    const weather = await gitWeather(cityData.latitude, cityData.longitude);
 
-        const weather = await gitWeather(
-            cityData.latitude,
-            cityData.longitude
-        );
+    const recommendations = getCareAdvice(weather);
 
-        cityName.textContent = cityData.name;
-        country.textContent = cityData.country;
+    careAdvice.textContent = recommendations.join(" ");
 
-        temperature.textContent = `${weather.current.temperature_2m} °C`;
-        feelsLike.textContent = `${weather.current.apparent_temperature} °C`;
-        précipitations.textContent = `${weather.current.precipitation} mm`;
-        windSpeed.textContent = `${weather.current.wind_speed_10m} km/h`;
+    cityName.textContent = cityData.name;
+    country.textContent = cityData.country;
 
-        dialog.close();
-        weatherResult.classList.remove("hidden");
+    temperature.textContent = `${weather.current.temperature_2m} °C`;
+    feelsLike.textContent = `${weather.current.apparent_temperature} °C`;
+    précipitations.textContent = `${weather.current.precipitation} mm`;
+    windSpeed.textContent = `${weather.current.wind_speed_10m} km/h`;
 
-    } catch (error) {
-        dialogerror.classList.remove("hidden")
-        dialogerror.textContent = error.message;
-
-    } finally {
-
-        loading.textContent = "";
-        searchCity.disabled = false;
-
-    }
-
+    dialog.close();
+    weatherResult.classList.remove("hidden");
+  } catch (error) {
+    dialogerror.classList.remove("hidden");
+    dialogerror.textContent = error.message;
+  } finally {
+    loading.textContent = "";
+    searchCity.disabled = false;
+  }
 });
-fermerBtn.addEventListener("click",function(){
-  weatherResult.classList.add("hidden")
+fermerBtn.addEventListener("click", function () {
+  weatherResult.classList.add("hidden");
   // dialog.scrollIntoView({ behavior: "smooth" })
-})
+});
+function getCareAdvice(weather) {
+  const temperature = weather.current.temperature_2m;
+  const precipitation = weather.current.precipitation;
+  const windSpeed = weather.current.wind_speed_10m;
 
-function swap(a,b){
-  const  tmpDev = document.createElement("div")
-  a.replaceWith(tmpDev);
-  b.replaceWith(a);
-  tmpDev.replaceWith(b)
+  const advice = [];
+
+  if (temperature >= 30) {
+    advice.push(
+      "Forte chaleur : surveiller l'hydratation des plantes et éviter l'arrosage aux heures les plus chaudes.",
+    );
+  }
+
+  if (temperature <= 5) {
+    advice.push("Température basse : protéger les plantes sensibles au froid.");
+  }
+
+  if (precipitation > 0) {
+    advice.push(
+      "Précipitations en cours : réduire l'arrosage des plantes en extérieur.",
+    );
+  }
+
+  if (windSpeed >= 30) {
+    advice.push(
+      "Vent fort : protéger les plantes fragiles et vérifier la stabilité des pots.",
+    );
+  }
+
+  if (advice.length === 0) {
+    advice.push(
+      "Conditions météorologiques favorables : maintenir le programme d'entretien habituel.",
+    );
+  }
+
+  return advice;
 }
 
-
+function swap(a, b) {
+  const tmpDev = document.createElement("div");
+  a.replaceWith(tmpDev);
+  b.replaceWith(a);
+  tmpDev.replaceWith(b);
+}
 
 displayPlants(plants);

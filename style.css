@@ -639,3 +639,22 @@ body{
     opacity: 0.6;
     cursor: not-allowed;
 }
+.care-advice {
+    background: #b3d9be;
+    border-left: 2px solid #16a34a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.care-advice h3 {
+    color: #166534;
+    margin-bottom: 10px;
+}
+
+#careAdvice {
+    color: #365b43;
+    line-height: 1.6;
+    font-size: 14px;
+}
