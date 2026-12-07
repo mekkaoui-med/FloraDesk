@@ -1,7 +1,7 @@
 const geo_url = "https://geocoding-api.open-meteo.com/v1/search"
 const weatehr_url = "https://api.open-meteo.com/v1/forecast";
 
-export async function gitCoordonee(cuty) {
+export async function gitCoordonee(cuty) { new york
     const url = `${geo_url}?name=${encodeURIComponent(cuty)}&count=1&language=fr`
     const response = await fetch(url);
     if(!response.ok){

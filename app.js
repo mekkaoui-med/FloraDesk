@@ -493,3 +493,16 @@ function swap(a, b) {
 }
 
 displayPlants(plants);
+
+// price : 14 dh;
+const cards = document.querySelectorAll(".card")
+for(let i=0 ; i <= cards.length;i++){
+  const card = cards[i];
+  const cardprice = Number(cards[i].querySelector(".card-price").textContent.replace("Price : ","").replace("DH","").trim())
+  if(cardprice > 100){
+    const title = cards[i].querySelector(".card-title").textContent
+    console.log(title)
+  }
+
+
+}
